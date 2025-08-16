@@ -1,0 +1,132 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Prevent multiple GUIs
+if playerGui:FindFirstChild("LoadingGui") then return end
+
+-- Blur Effect
+local blurEffect = Instance.new("BlurEffect")
+blurEffect.Size = 10
+blurEffect.Parent = game:GetService("Lighting")
+
+-- Loading Screen GUI
+local loadingGui = Instance.new("ScreenGui")
+loadingGui.Name = "LoadingGui"
+loadingGui.Parent = playerGui
+
+-- ===========================
+-- WARNING FRAME
+-- ===========================
+local warningFrame = Instance.new("Frame")
+warningFrame.Size = UDim2.new(0, 400, 0, 150)
+warningFrame.Position = UDim2.new(0.5, -200, 0.5, -75)
+warningFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+warningFrame.BorderSizePixel = 0
+warningFrame.Parent = loadingGui
+Instance.new("UICorner", warningFrame).CornerRadius = UDim.new(0, 10)
+
+local warningLabel = Instance.new("TextLabel")
+warningLabel.Size = UDim2.new(1, -20, 0, 100)
+warningLabel.Position = UDim2.new(0, 10, 0, 10)
+warningLabel.BackgroundTransparency = 1
+warningLabel.RichText = true
+warningLabel.TextColor3 = Color3.new(1, 1, 1)
+warningLabel.Font = Enum.Font.FredokaOne
+warningLabel.TextSize = 16
+warningLabel.TextWrapped = true
+warningLabel.Text = "⚠️ WARNING ⚠️\nDo not use <font color=\"#FF0000\">DELTA</font> because it contains virus and can hack your social media accounts, GCash accounts, and banking accounts!!!!!\nThe script is not working in <font color=\"#FF0000\">DELTA</font>."
+warningLabel.Parent = warningFrame
+
+-- Understand Button
+local understandBtn = Instance.new("TextButton")
+understandBtn.Size = UDim2.new(0, 150, 0, 35)
+understandBtn.Position = UDim2.new(0.5, -75, 1, -45)
+understandBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+understandBtn.TextColor3 = Color3.new(1, 1, 1)
+understandBtn.Font = Enum.Font.FredokaOne
+understandBtn.TextSize = 18
+understandBtn.Text = "I Understand"
+understandBtn.Parent = warningFrame
+Instance.new("UICorner", understandBtn).CornerRadius = UDim.new(0, 8)
+
+-- Only continue loading after button is clicked
+understandBtn.MouseButton1Click:Connect(function()
+    warningFrame:Destroy()
+
+    -- Loading Frame
+    local loadingFrame = Instance.new("Frame")
+    loadingFrame.Size = UDim2.new(0, 300, 0, 150)
+    loadingFrame.Position = UDim2.new(0.5, -150, 0.5, -75)
+    loadingFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    loadingFrame.BorderSizePixel = 0
+    loadingFrame.Parent = loadingGui
+    Instance.new("UICorner", loadingFrame).CornerRadius = UDim.new(0, 10)
+
+    local loadingLabel = Instance.new("TextLabel")
+    loadingLabel.Size = UDim2.new(1, 0, 0, 40)
+    loadingLabel.Position = UDim2.new(0, 0, 0, 10)
+    loadingLabel.BackgroundTransparency = 1
+    loadingLabel.TextColor3 = Color3.new(1, 1, 1)
+    loadingLabel.Font = Enum.Font.FredokaOne
+    loadingLabel.TextSize = 24
+    loadingLabel.Text = "Loading script..."
+    loadingLabel.Parent = loadingFrame
+
+    local progressBar = Instance.new("Frame")
+    progressBar.Size = UDim2.new(0.85, 0, 0, 25)
+    progressBar.Position = UDim2.new(0.075, 0, 0, 60)
+    progressBar.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    progressBar.BorderSizePixel = 0
+    progressBar.Parent = loadingFrame
+    Instance.new("UICorner", progressBar).CornerRadius = UDim.new(0, 12)
+
+    local progressFill = Instance.new("Frame")
+    progressFill.Size = UDim2.new(0, 0, 1, 0)
+    progressFill.Position = UDim2.new(0, 0, 0, 0)
+    progressFill.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+    progressFill.BorderSizePixel = 0
+    progressFill.Parent = progressBar
+    Instance.new("UICorner", progressFill).CornerRadius = UDim.new(0, 12)
+
+    local percentageLabel = Instance.new("TextLabel")
+    percentageLabel.Size = UDim2.new(1, 0, 1, 0)
+    percentageLabel.Position = UDim2.new(0, 0, 0, 0)
+    percentageLabel.BackgroundTransparency = 1
+    percentageLabel.TextColor3 = Color3.new(1, 1, 1)
+    percentageLabel.Font = Enum.Font.FredokaOne
+    percentageLabel.TextSize = 18
+    percentageLabel.Text = "0%"
+    percentageLabel.TextStrokeTransparency = 0
+    percentageLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+    percentageLabel.ZIndex = 10
+    percentageLabel.Parent = progressBar
+
+    -- Credit Label
+    local creditLabel = Instance.new("TextLabel")
+    creditLabel.Size = UDim2.new(1, 0, 0, 20)
+    creditLabel.Position = UDim2.new(0, 0, 1, -25)
+    creditLabel.BackgroundTransparency = 1
+    creditLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    creditLabel.Font = Enum.Font.FredokaOne
+    creditLabel.TextSize = 14
+    creditLabel.Text = "Made by - Egg Randomizer Script"
+    creditLabel.Parent = loadingFrame
+
+    -- Loading Animation
+    coroutine.wrap(function()
+        for i = 0, 100 do
+            local progress = i / 100
+            percentageLabel.Text = i .. "%"
+            TweenService:Create(progressFill, TweenInfo.new(0.05, Enum.EasingStyle.Linear), {
+                Size = UDim2.new(progress, 0, 1, 0)
+            }):Play()
+            task.wait(0.05)
+        end
+
+        -- Remove blur and GUI
+        blurEffect.Size = 0
+        loadingGui:Destroy()
+    end)()
+end)
